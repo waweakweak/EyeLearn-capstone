@@ -19,7 +19,7 @@ function userExists($email, $pdo) {
 }
 
 // Function to register new user (only for students)
-function registerUser($firstName, $lastName, $email, $password, $gender, $pdo) {
+function registerUser($firstName, $lastName, $email, $password, $gender, $section, $pdo) {
     // Validate email format - only allow student emails
     if (preg_match('/@admin\.eyelearn$/', $email)) {
         return false; // Prevent registration of admin emails
@@ -27,9 +27,9 @@ function registerUser($firstName, $lastName, $email, $password, $gender, $pdo) {
     
     $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
     
-    $stmt = $pdo->prepare("INSERT INTO users (first_name, last_name, email, password, gender, role, created_at) 
-                          VALUES (?, ?, ?, ?, ?, 'student', NOW())");
-    return $stmt->execute([$firstName, $lastName, $email, $hashedPassword, $gender]);
+    $stmt = $pdo->prepare("INSERT INTO users (first_name, last_name, email, password, gender, section, role, created_at) 
+                          VALUES (?, ?, ?, ?, ?, ?, 'student', NOW())");
+    return $stmt->execute([$firstName, $lastName, $email, $hashedPassword, $gender, $section]);
 }
 
 

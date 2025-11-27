@@ -21,7 +21,7 @@ $query = "
         fq.created_at
     FROM final_quizzes fq
     JOIN modules m ON fq.module_id = m.id
-    LEFT JOIN quiz_questions qq ON fq.id = qq.quiz_id
+    LEFT JOIN final_quiz_questions qq ON fq.id = qq.quiz_id
     GROUP BY fq.id
     ORDER BY fq.created_at DESC
 ";

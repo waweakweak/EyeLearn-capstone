@@ -1233,6 +1233,10 @@ eye_tracker = EyeTrackingService()
 last_frame_request = 0
 frame_request_interval = 0.033  # ~30 FPS (33ms between frame requests)
 
+@app.route('/status', methods=['GET'])
+def status():
+    return {"status": "ok", "service": "eye_tracking", "message": "running"}, 200
+
 @app.route('/api/start_tracking', methods=['POST'])
 def start_tracking():
     """API endpoint to start eye tracking with countdown"""
